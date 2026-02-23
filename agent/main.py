@@ -71,6 +71,9 @@ server = agents.AgentServer()
 @server.rtc_session(agent_name="fortune-teller")
 async def entrypoint(ctx: JobContext):
     """Agentのエントリーポイント"""
+    # ルームに接続
+    await ctx.connect()
+
     # 参加者を待機
     participant = await ctx.wait_for_participant()
 
