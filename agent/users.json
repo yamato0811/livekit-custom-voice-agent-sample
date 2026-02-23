@@ -1,0 +1,25 @@
+{
+  "users": {
+    "user_001": {
+      "name": "田中太郎",
+      "age": 28,
+      "gender": "男性",
+      "birthday": "1996-05-15",
+      "zodiac": "おうし座"
+    },
+    "user_002": {
+      "name": "鈴木花子",
+      "age": 34,
+      "gender": "女性",
+      "birthday": "1990-11-22",
+      "zodiac": "さそり座"
+    },
+    "user_003": {
+      "name": "佐藤健一",
+      "age": 45,
+      "gender": "男性",
+      "birthday": "1979-03-08",
+      "zodiac": "うお座"
+    }
+  }
+}
