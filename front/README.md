@@ -1,4 +1,38 @@
-# Agent Starter for React
+# 占いアプリ フロントエンド
+
+ユーザーと占い師を選択して、音声で占いを体験できるモックアプリのフロントエンドです。
+
+## 技術検証ポイント
+
+- ユーザーごとに異なるシステムプロンプトを設定できるか
+- 占い師ごとに異なる声（voice）を設定できるか
+
+## JWT トークン発行について
+
+現在、JWTトークンは **フロント側（Next.js API Routes）で発行** しています。
+
+```
+front/app/api/connection-details/route.ts
+```
+
+### バックエンドで発行する場合
+
+`backend/` ディレクトリにFastAPIサーバーが用意されています。
+バックエンドでJWTを発行したい場合は、`connection-details/route.ts` を以下のように変更してください：
+
+```typescript
+// backendからトークンを取得
+const res = await fetch(`${BACKEND_URL}/livekit/token`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ user_id: userId, fortune_teller_id: fortuneTellerId }),
+});
+const { token, url } = await res.json();
+```
+
+---
+
+# Agent Starter for React (Original README)
 
 This is a starter template for [LiveKit Agents](https://docs.livekit.io/agents) that provides a simple voice interface using [Agents UI](https://livekit.io/ui) components and [LiveKit JavaScript SDK](https://github.com/livekit/client-sdk-js). It supports [voice](https://docs.livekit.io/agents/start/voice-ai), [transcriptions](https://docs.livekit.io/agents/build/text/), and [virtual avatars](https://docs.livekit.io/agents/integrations/avatar).
 
